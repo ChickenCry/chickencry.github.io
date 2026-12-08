@@ -3,18 +3,23 @@
 // vite.web.config.ts fills in the version and the file list at build time.
 //
 // - Install: download every file of this build, so the app opens offline right away.
+//   `cache: 'reload'` skips the browser's HTTP cache (GitHub Pages keeps files 10 min), so a
+//   new version never precaches the old index.html.
+// - Update: a new version waits until the page says "skipWaiting" (the user tapped Update in
+//   the app, platform/pwa.ts). Taking over by itself would delete the old cache under a page
+//   that still runs the old version (its lazy-loaded files would then fail).
 // - Pages: network first (picks up a new version), cached index.html when offline.
 // - Other files of this site: cache first (Vite file names contain a content hash).
 //   ignoreVary: module scripts are requested with an Origin header, the precache without.
 // - Other sites (config.json, Apps Script, Google sign-in): never touched.
 
-const VERSION = '1.0.6-mwi0porh'
+const VERSION = '1.0.6-mxexwzfv'
 const CACHE = `srs-vocab-pro-${VERSION}`
 const PRECACHE = [
   "./",
-  "./assets/index-CZEPLAdl.js",
+  "./assets/index-fu4sSzKv.js",
   "./assets/xlsx-DR4W_luh.js",
-  "./assets/index-BuEGMlo4.css",
+  "./assets/index-CYVLbMiK.css",
   "./manifest.webmanifest",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
@@ -25,9 +30,12 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(PRECACHE))
-      .then(() => self.skipWaiting())
+      .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' }))))
   )
+})
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'skipWaiting') void self.skipWaiting()
 })
 
 self.addEventListener('activate', (event) => {
@@ -53,7 +61,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone()
