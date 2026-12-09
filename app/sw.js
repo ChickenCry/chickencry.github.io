@@ -13,14 +13,15 @@
 //   ignoreVary: module scripts are requested with an Origin header, the precache without.
 // - Other sites (config.json, Apps Script, Google sign-in): never touched.
 
-const VERSION = '1.0.8-mxfclcjb'
+const VERSION = '1.0.9-mxflt13r'
 const CACHE = `srs-vocab-pro-${VERSION}`
 const PRECACHE = [
   "./",
-  "./assets/index-9bTf0EB0.js",
-  "./assets/phonemeWeb-DeUS1Q7h.js",
+  "./assets/index-CKziRXXK.js",
+  "./assets/en_GB-jxEncEef.js",
+  "./assets/phonemeWeb-DvhNFBry.js",
   "./assets/xlsx-DR4W_luh.js",
-  "./assets/index-BRRNcW42.css",
+  "./assets/index-ct8Kxs7r.css",
   "./manifest.webmanifest",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
