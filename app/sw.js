@@ -12,16 +12,20 @@
 // - Other files of this site: cache first (Vite file names contain a content hash).
 //   ignoreVary: module scripts are requested with an Origin header, the precache without.
 // - Other sites (config.json, Apps Script, Google sign-in): never touched.
+// - Study reminders (platform/reminders.ts) are shown from here; a click focuses the app and
+//   opens its Notices page.
 
-const VERSION = '1.0.9-mxflt13r'
+const VERSION = '1.1.0-mxgby49c'
 const CACHE = `srs-vocab-pro-${VERSION}`
 const PRECACHE = [
   "./",
-  "./assets/index-CKziRXXK.js",
+  "./assets/index-CtWcZy5Q.js",
+  "./assets/ankiLoader-DcqKuWgM.js",
   "./assets/en_GB-jxEncEef.js",
-  "./assets/phonemeWeb-DvhNFBry.js",
+  "./assets/phonemeWeb-uYG6ZstX.js",
+  "./assets/web-WA5ZgTHw.js",
   "./assets/xlsx-DR4W_luh.js",
-  "./assets/index-ct8Kxs7r.css",
+  "./assets/index-Dy-wGxRe.css",
   "./manifest.webmanifest",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
@@ -38,6 +42,18 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === 'skipWaiting') void self.skipWaiting()
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      const client = clients[0]
+      if (!client) return self.clients.openWindow(self.registration.scope)
+      client.postMessage('open-notices')
+      return client.focus()
+    })
+  )
 })
 
 self.addEventListener('activate', (event) => {
