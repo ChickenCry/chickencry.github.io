@@ -15,17 +15,17 @@
 // - Study reminders (platform/reminders.ts) are shown from here; a click focuses the app and
 //   opens its Notices page.
 
-const VERSION = '1.2.0-mxisgy7l'
+const VERSION = '1.3.0-mxj0fxpo'
 const CACHE = `srs-vocab-pro-${VERSION}`
 const PRECACHE = [
   "./",
-  "./assets/index-BtaFN0di.js",
-  "./assets/ankiLoader-CRWMDNdZ.js",
+  "./assets/index-nEyLm-wQ.js",
+  "./assets/ankiLoader-C4cU3TNN.js",
   "./assets/en_GB-jxEncEef.js",
-  "./assets/phonemeWeb-DZdHA0ub.js",
-  "./assets/web-DtJ4v-tJ.js",
+  "./assets/phonemeWeb-B4rag2BA.js",
+  "./assets/web-wCgxb3Af.js",
   "./assets/xlsx-DR4W_luh.js",
-  "./assets/index-CKSFW_Rn.css",
+  "./assets/index-D5MDBL3C.css",
   "./manifest.webmanifest",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
